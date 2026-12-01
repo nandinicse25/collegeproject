@@ -1,0 +1,15 @@
+{
+    "trained_at": "2026-11-24T23:50:24.635754",
+    "dataset_source": "news_data.csv",
+    "total_samples": 38651,
+    "train_samples": 30920,
+    "test_samples": 7731,
+    "accuracy": 0.9924,
+    "model_type": "LogisticRegression",
+    "vectorizer_type": "TfidfVectorizer",
+    "vocabulary_size": 10000,
+    "classes": {
+        "0": "FAKE",
+        "1": "REAL"
+    }
+}

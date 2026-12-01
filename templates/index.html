@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Verinews-X: AI-Powered Fake News Detection and Verification System using NLP and Machine Learning.">
+    <title>Verinews-X | AI-Powered Fake News Verification</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons for clean UI elements -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Top Decorative Glow -->
+    <div class="ambient-glow top-glow"></div>
+    <div class="ambient-glow right-glow"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Veri<span class="cyan-accent">news</span></span>
+                    <span class="brand-tag">X</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#verifier" class="nav-link active"><i class="fa-solid fa-magnifying-glass-chart"></i>
+                    Verifier</a>
+                <a href="#features" class="nav-link"><i class="fa-solid fa-microchip"></i> Technology</a>
+                <a href="#history" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+                <a href="#about" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+                <a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#verifier" class="btn btn-outline-cyan">
+                    <span>Verify Article</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-badge">
+                    <span class="badge-pulse"></span>
+                    <i class="fa-solid fa-brain cyan-accent"></i>
+                    <span>AI-Powered Linguistic Intelligence</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Don't Believe <br class="hero-br">
+                    <span class="text-gradient">Everything You Read.</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Verinews-X combines natural language processing, TF-IDF feature extraction, and
+                    machine learning classification to analyze subtle linguistic cues, rhetorical bias, and
+                    stylistic patterns in news content — delivering transparent credibility assessments in real time.
+                </p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">TF-IDF</div>
+                        <div class="stat-label">Vectorization</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">LogReg</div>
+                        <div class="stat-label">ML Classifier</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">Instant</div>
+                        <div class="stat-label">Probability Score</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">SQLite</div>
+                        <div class="stat-label">Audit Logging</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Verification Console Section -->
+        <section id="verifier" class="verifier-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Interactive AI Verification</span>
+                    <h2 class="section-title">Analyze News Authenticity</h2>
+                    <p class="section-desc">Paste article text or headlines below to inspect linguistic patterns and
+                        probabilistic credibility metrics.</p>
+                </div>
+
+                <div class="verifier-grid">
+                    <!-- Left: Input Console -->
+                    <div class="console-card input-card">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i class="fa-solid fa-file-lines card-icon"></i>
+                                <div>
+                                    <h3 class="card-title">Article Input Console</h3>
+                                    <p class="card-subtitle">Supply headline or full article text for evaluation</p>
+                                </div>
+                            </div>
+                            <div class="sample-pills">
+                                <span class="sample-label">Quick Test:</span>
+                                <button type="button" class="pill-btn" id="loadRealSample">
+                                    <i class="fa-solid fa-circle-check"></i> Genuine Sample
+                                </button>
+                                <button type="button" class="pill-btn" id="loadFakeSample">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Fake Sample
+                                </button>
+                            </div>
+                        </div>
+
+                        <form id="verifierForm" class="verifier-form">
+                            <div class="form-group">
+                                <label for="newsTitle" class="form-label">
+                                    <span>Article Headline (Optional)</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-heading input-icon"></i>
+                                    <input type="text" id="newsTitle" class="form-control"
+                                        placeholder="e.g. Scientists confirm new breakthrough in deep space observations..."
+                                        maxlength="200">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="label-with-counter">
+                                    <label for="newsText" class="form-label required">Article Content / Body</label>
+                                    <span class="char-counter" id="charCounter">0 characters</span>
+                                </div>
+                                <div class="textarea-wrapper">
+                                    <textarea id="newsText" class="form-control textarea-control" rows="9"
+                                        placeholder="Paste the news story, social media claim, press release, or editorial article here for AI verification..."
+                                        required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Alert Banner (Dynamic) -->
+                            <div id="formAlert" class="alert-banner hidden" role="alert">
+                                <i class="fa-solid fa-circle-exclamation alert-icon"></i>
+                                <span id="formAlertMessage" class="alert-text"></span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="clearBtn">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    <span>Clear</span>
+                                </button>
+                                <button type="submit" class="btn btn-primary-cyan" id="analyzeBtn">
+                                    <span class="btn-spinner hidden" id="btnSpinner"></span>
+                                    <i class="fa-solid fa-bolt" id="btnIcon"></i>
+                                    <span id="btnText">Analyze News</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right: Results & Trust Score Display -->
+                    <div class="console-card result-card" id="resultContainer">
+                        <!-- Placeholder State (Before Analysis) -->
+                        <div class="result-placeholder" id="resultPlaceholder">
+                            <div class="placeholder-icon-ring">
+                                <i class="fa-solid fa-shield-virus"></i>
+                            </div>
+                            <h3 class="placeholder-title">Awaiting Article Submission</h3>
+                            <p class="placeholder-desc">Enter news text on the left and click <strong>Analyze
+                                    News</strong>. The AI classifier will evaluate vocabulary patterns, emotional
+                                intensity, and stylized syntax.</p>
+                            <div class="placeholder-features">
+                                <div class="p-feature"><i class="fa-solid fa-check"></i> Scikit-learn Trained Weights
+                                </div>
+                                <div class="p-feature"><i class="fa-solid fa-check"></i> TF-IDF N-Gram Vectorizer</div>
+                                <div class="p-feature"><i class="fa-solid fa-check"></i> Transparent Confidence Scoring
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Results State (Populated via JS) -->
+                        <div class="result-content hidden" id="resultContent">
+                            <div class="result-header">
+                                <span class="result-badge" id="verdictBadge">
+                                    <i class="fa-solid fa-shield-check" id="verdictIcon"></i>
+                                    <span id="verdictText">VERDICT</span>
+                                </span>
+                                <span class="timestamp-pill" id="resultTimestamp">Just now</span>
+                            </div>
+
+                            <!-- Trust Score Gauge -->
+                            <div class="trust-score-box">
+                                <div class="gauge-wrapper">
+                                    <svg class="progress-ring" width="140" height="140">
+                                        <circle class="progress-ring-bg" stroke-width="10" cx="70" cy="70" r="56" />
+                                        <circle class="progress-ring-circle" id="progressRing" stroke-width="10" cx="70"
+                                            cy="70" r="56" />
+                                    </svg>
+                                    <div class="gauge-center">
+                                        <span class="gauge-value" id="trustScoreValue">0%</span>
+                                        <span class="gauge-label" id="trustScoreLabel">Trust Score</span>
+                                    </div>
+                                </div>
+                                <div class="gauge-details">
+                                    <h4 class="gauge-title" id="verdictHeadline">Verification Assessment</h4>
+                                    <p class="gauge-description" id="verdictExplanation">Detailed assessment of the
+                                        article text.</p>
+                                </div>
+                            </div>
+
+                            <!-- Probability Split Bar -->
+                            <div class="probability-section">
+                                <div class="probability-labels">
+                                    <span class="prob-tag real-tag">
+                                        <i class="fa-solid fa-circle-check"></i> Credible Probability: <strong
+                                            id="probReal">0%</strong>
+                                    </span>
+                                    <span class="prob-tag fake-tag">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Fake/Suspicious Probability:
+                                        <strong id="probFake">0%</strong>
+                                    </span>
+                                </div>
+                                <div class="prob-bar-container">
+                                    <div class="prob-bar-fill real-fill" id="probRealBar" style="width: 50%;"></div>
+                                    <div class="prob-bar-fill fake-fill" id="probFakeBar" style="width: 50%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Salient Feature Indicators -->
+                            <div class="indicators-section">
+                                <h4 class="indicators-title">
+                                    <i class="fa-solid fa-fingerprint cyan-accent"></i> Key Linguistic Indicators Found:
+                                </h4>
+                                <div class="indicator-chips" id="indicatorChips">
+                                    <!-- Chips injected dynamically -->
+                                    <span class="chip">Sensational adjectives</span>
+                                    <span class="chip">Unattributed quotes</span>
+                                </div>
+                            </div>
+
+                            <!-- Academic / College Project Disclaimer -->
+                            <div class="disclaimer-card">
+                                <i class="fa-solid fa-circle-info disclaimer-icon"></i>
+                                <div class="disclaimer-body">
+                                    <strong>Academic Project Disclaimer:</strong>
+                                    <p>Verinews-X generates probabilistic predictions using statistical machine learning
+                                        models. Predictions represent algorithmic confidence levels based on training
+                                        data patterns and are not guaranteed factual declarations. Always cross-verify
+                                        claims with reputable primary sources.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology & System Architecture -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Methodology</span>
+                    <h2 class="section-title">Engineering Behind Verinews-X</h2>
+                    <p class="section-desc">Designed with clear architectural separation between data ingestion, natural
+                        language processing, statistical inference, and presentation.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-spell-check"></i>
+                        </div>
+                        <h3 class="feature-title">Text Cleaning (NLP Text Preprocessing)</h3>
+                        <p class="feature-desc">Cleans raw text by lowercasing words, expanding contractions, removing
+                            extra punctuation and common filler words, and keeping the text consistent for analysis.
+                        </p>
+                        <div class="feature-badge">Regex & String Normalization</div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <h3 class="feature-title">Word & Phrase Scoring (TF-IDF Vectorization)</h3>
+                        <p class="feature-desc">Converts single words and two-word phrases into numbers—giving higher
+                            weight to distinctive terms and lower weight to everyday words that appear everywhere. </p>
+                        <div class="feature-badge">Scikit-Learn TfidfVectorizer</div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">Credibility Prediction (Logistic Regression)</h3>
+                        <p class="feature-desc">Uses a trained machine learning model to turn those text scores into a
+                            clear probability percentage instead of guessing or hardcoding results. </p>
+                        <div class="feature-badge">Supervised ML Algorithm</div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h3 class="feature-title">History & Audit Log (SQLite Database)</h3>
+                        <p class="feature-desc">Saves every checked claim along with its result, confidence score, and
+                            timestamp so you can review past checks anytime.</p>
+                        <div class="feature-badge">Relational Persistence</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Analysis History Section -->
+        <section id="history" class="history-section">
+            <div class="container">
+                <div class="history-header">
+                    <div>
+                        <span class="section-tag">Audit Trail</span>
+                        <h2 class="section-title">Recent Verifications</h2>
+                        <p class="section-desc">Logged verification requests stored securely in the local SQLite
+                            database.</p>
+                    </div>
+                    <div class="history-actions">
+                        <button type="button" class="btn btn-sm btn-outline" id="refreshHistoryBtn">
+                            <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger" id="clearHistoryBtn">
+                            <i class="fa-solid fa-trash-can"></i> Clear History
+                        </button>
+                    </div>
+                </div>
+
+                <div class="history-table-card">
+                    <div class="table-responsive">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Headline / Snippet</th>
+                                    <th>Classification</th>
+                                    <th>Trust Score</th>
+                                    <th>Date & Time</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Dynamic Rows Loaded by app.js -->
+                                <tr>
+                                    <td colspan="6" class="text-center table-loading">
+                                        <i class="fa-solid fa-circle-notch fa-spin"></i> Loading recent analyses...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <span class="section-tag">Academic Initiative</span>
+                        <h2 class="section-title">About Verinews-X</h2>
+                        <p class="about-lead">
+                            Verinews-X was conceived as a college mini project to demonstrate the practical application
+                            of
+                            supervised machine learning and natural language processing in combating the rampant
+                            dissemination
+                            of misleading digital media.
+                        </p>
+                        <p class="about-text">
+                            Rather than relying on closed-box heuristics or hardcoded rules, Verinews-X trains
+                            mathematical weights
+                            over labelled datasets containing both verified real-world news reports and fabricated
+                            disinformation.
+                            It inspects lexical frequency, emotional charge, and clickbait syntax to provide users with
+                            an objective,
+                            probabilistic second opinion.
+                        </p>
+
+                        <div class="tech-stack-pills">
+                            <span class="tech-pill"><i class="fa-brands fa-python"></i> Python 3</span>
+                            <span class="tech-pill"><i class="fa-solid fa-flask"></i> Flask</span>
+                            <span class="tech-pill"><i class="fa-solid fa-brain"></i> Scikit-Learn</span>
+                            <span class="tech-pill"><i class="fa-solid fa-database"></i> SQLite</span>
+                            <span class="tech-pill"><i class="fa-brands fa-html5"></i> HTML5 / CSS3</span>
+                            <span class="tech-pill"><i class="fa-brands fa-js"></i> Vanilla JS</span>
+                        </div>
+                    </div>
+
+                    <div class="about-card-wrapper">
+                        <div class="about-highlight-card">
+                            <div class="highlight-icon">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <h3>College Mini Project</h3>
+                            <p class="meta-label">Project Title:</p>
+                            <p class="meta-value">AI-Powered Fake News Detection & Verification System</p>
+
+                            <hr class="highlight-divider">
+
+                            <div class="meta-grid">
+                                <div>
+                                    <span class="meta-label">Domain:</span>
+                                    <span class="meta-value">Artificial Intelligence / NLP</span>
+                                </div>
+                                <div>
+                                    <span class="meta-label">Architecture:</span>
+                                    <span class="meta-value">Decoupled ML & Flask REST API</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 class="section-title">Contact & Feedback</h2>
+                    <p class="section-desc">Have suggestions to refine the model or improve linguistic accuracy? We
+                        would love to hear from you.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Information -->
+                    <div class="contact-info-card">
+                        <h3 class="contact-card-title">Project Information</h3>
+                        <p class="contact-card-text">Verinews-X is actively maintained as an academic showcase of
+                            natural language processing and responsible artificial intelligence.</p>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-university"></i></div>
+                            <div>
+                                <div class="item-title">Academic Department</div>
+                                <div class="item-desc">Department of Computer Science & Engineering</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <div class="item-title">Project Scope</div>
+                                <div class="item-desc">Undergraduate Mini Project Curriculum</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-code-branch"></i></div>
+                            <div>
+                                <div class="item-title">Open Source Framework</div>
+                                <div class="item-desc">Flask, Scikit-learn, SQLite, Clean Modern Web</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="contactForm" action="/send-feedback" method="POST" class="contact-form">
+                        <!-- Contact Form -->
+                        <div class="contact-form-card">
+                            <form id="contactForm" class="contact-form">
+                                <div class="form-group">
+                                    <label for="contactName" class="form-label">Your Name</label>
+                                    <input type="text" id="contactName" name="name" class="form-control"
+                                        placeholder="e.g. Alex Johnson" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contactEmail" class="form-label">Email Address</label>
+                                    <input type="email" id="contactEmail" name="email" class="form-control"
+                                        placeholder="e.g. alex@example.com" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contactMessage" class="form-label">Message / Feedback</label>
+                                    <textarea id="contactMessage" name="message" class="form-control" rows="4"
+                                        placeholder="Share your feedback, sample suggestions, or project inquiry..."
+                                        required></textarea>
+                                </div>
+
+                                <div id="contactAlert" class="alert-banner hidden"></div>
+
+
+                                <button type="submit" class="btn btn-primary-cyan btn-block">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Send Message</span>
+                                </button>
+                            </form>
+                        </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <span class="footer-title">Verinews-X</span>
+                    <p class="footer-copy">AI-Powered Fake News Detection and Verification System</p>
+                </div>
+            </div>
+
+            <div class="footer-nav">
+                <a href="#verifier">Verifier</a>
+                <a href="#features">Technology</a>
+                <a href="#history">Audit Trail</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Verinews-X. College Mini Project. Engineered for Transparent Information Integrity.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
